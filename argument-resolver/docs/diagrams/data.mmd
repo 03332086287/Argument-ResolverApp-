@@ -1,0 +1,8 @@
+classDiagram
+ class Disagreement { +topic: String +description: String }
+ class Reflection { +emotions: String[] +answers: Object }
+ class Solution { +suggestions: Suggestion[] +chosenId: String }
+ class Suggestion { +id: String +title: String +text: String }
+ Disagreement "1" --> "1" Reflection : context for
+ Reflection "1" --> "1" Solution : informs
+ Solution "1" o-- "3..5" Suggestion : contains

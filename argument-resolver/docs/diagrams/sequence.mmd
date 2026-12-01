@@ -1,0 +1,14 @@
+sequenceDiagram
+ actor P as Participant
+ participant UI as Browser UI
+ participant L as App Logic
+ P->>UI: Open index.html and Start
+ P->>UI: Enter disagreement
+ UI->>L: Validate and update in-memory state
+ P->>UI: Select emotions and answer reflections
+ UI->>L: Validate and update state
+ L->>L: Detect theme + emotion families + score templates
+ L-->>UI: 4 balanced suggestions
+ P->>UI: Choose compromise
+ UI->>L: Store chosenId
+ L-->>UI: Resolution summary

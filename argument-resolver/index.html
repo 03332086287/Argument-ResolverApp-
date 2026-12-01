@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Argument ResolverApp: a guided communication tool for resolving everyday disagreements.">
+  <title>Argument ResolverApp</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="shell brand-row">
+    <div><strong>Argument ResolverApp</strong><span class="tagline">A guided communication tool for resolving everyday disagreements.</span></div>
+    <button id="startOverTop" class="text-button" type="button">Start over</button>
+  </div>
+</header>
+<main id="main" class="shell" tabindex="-1">
+  <div id="liveRegion" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Welcome / section 6 disclaimer / NFR-5 -->
+  <section class="step active" id="welcome" data-step="0" aria-labelledby="welcomeTitle">
+    <p class="eyebrow">Welcome</p><h1 id="welcomeTitle">Make space for a calmer conversation</h1>
+    <p>Use a short guided flow to describe an everyday disagreement, reflect on both perspectives, consider balanced compromises and prepare a resolution summary.</p>
+    <div class="notice"><strong>Important:</strong> <span id="welcomeDisclaimer"></span></div>
+    <div class="privacy-note"><strong>Privacy reminder:</strong> Do not enter sensitive personal information such as full names, addresses, phone numbers, passwords or financial details. Nothing is saved after this page is closed.</div>
+    <div class="actions actions-end"><button id="startBtn" class="btn primary" type="button">Start</button></div>
+  </section>
+
+  <!-- FR-1 / UC-01 / US-1 -->
+  <section class="step" id="step1" data-step="1" aria-labelledby="step1Title" hidden>
+    <div class="progress-wrap"><p class="progress-text">Step 1 of 5: Describe the disagreement</p><progress max="5" value="1">1 of 5</progress></div>
+    <div id="step1Errors" class="error-summary" role="alert" hidden></div>
+    <h1 id="step1Title">What is the disagreement about?</h1><p class="helper">Keep it factual and brief. You can add context without identifying either person.</p>
+    <label for="topic">Topic <span aria-hidden="true">*</span></label>
+    <input id="topic" name="topic" type="text" maxlength="120" autocomplete="off" aria-describedby="topicHint topicError">
+    <div id="topicHint" class="hint">Up to 120 characters. Example: Weekend plans</div><div id="topicError" class="field-error"></div>
+    <label for="description">Description <span aria-hidden="true">*</span></label>
+    <textarea id="description" name="description" rows="6" maxlength="1200" aria-describedby="descriptionHint descriptionError"></textarea>
+    <div id="descriptionHint" class="hint">Up to 1,200 characters. Avoid full names, addresses, phone numbers, passwords or financial details.</div><div id="descriptionError" class="field-error"></div>
+    <nav class="actions" aria-label="Step navigation"><button class="btn secondary back" type="button">Back</button><button class="btn primary next" type="button">Next</button></nav>
+  </section>
+
+  <!-- FR-2 / UC-02 / US-2 -->
+  <section class="step" id="step2" data-step="2" aria-labelledby="step2Title" hidden>
+    <div class="progress-wrap"><p class="progress-text">Step 2 of 5: How are you feeling?</p><progress max="5" value="2">2 of 5</progress></div>
+    <div id="step2Errors" class="error-summary" role="alert" hidden></div>
+    <h1 id="step2Title">Select the emotions that fit</h1><p class="helper">Choose one or more. You can change your choices later.</p>
+    <fieldset id="emotionFieldset" aria-describedby="emotionError"><legend>Emotions <span aria-hidden="true">*</span></legend><div id="emotionOptions" class="chips"></div></fieldset>
+    <div id="emotionError" class="field-error"></div>
+    <nav class="actions"><button class="btn secondary back" type="button">Back</button><button class="btn primary next" type="button">Next</button></nav>
+  </section>
+
+  <!-- FR-3 / UC-02 / US-3 -->
+  <section class="step" id="step3" data-step="3" aria-labelledby="step3Title" hidden>
+    <div class="progress-wrap"><p class="progress-text">Step 3 of 5: Reflect</p><progress max="5" value="3">3 of 5</progress></div>
+    <div id="step3Errors" class="error-summary" role="alert" hidden></div>
+    <h1 id="step3Title">Pause and consider both perspectives</h1><p class="helper">There is no right answer. Short, honest notes are enough.</p>
+    <div id="reflectionQuestions"></div>
+    <nav class="actions"><button class="btn secondary back" type="button">Back</button><button class="btn primary next" type="button">Next</button></nav>
+  </section>
+
+  <!-- FR-4 / FR-5 / UC-03 / UC-04 / US-4 / US-5 -->
+  <section class="step" id="step4" data-step="4" aria-labelledby="step4Title" hidden>
+    <div class="progress-wrap"><p class="progress-text">Step 4 of 5: Review suggestions</p><progress max="5" value="4">4 of 5</progress></div>
+    <div id="step4Errors" class="error-summary" role="alert" hidden></div>
+    <h1 id="step4Title">Choose a compromise to try</h1><p class="helper">These options are generated from your responses using simple local rules. Choose one balanced next step.</p>
+    <fieldset id="solutionFieldset" aria-describedby="solutionError"><legend class="sr-only">Suggested compromises</legend><div id="suggestionCards" class="suggestions"></div></fieldset>
+    <div id="solutionError" class="field-error"></div>
+    <nav class="actions"><button class="btn secondary back" type="button">Back</button><button class="btn primary next" type="button">View summary</button></nav>
+  </section>
+
+  <!-- FR-6 / section 6 disclaimer -->
+  <section class="step" id="step5" data-step="5" aria-labelledby="step5Title" hidden>
+    <div class="progress-wrap"><p class="progress-text">Step 5 of 5: Resolution summary</p><progress max="5" value="5">5 of 5</progress></div>
+    <h1 id="step5Title">Your conversation summary</h1><p class="helper">Use this as a starting point for a respectful conversation.</p>
+    <article id="summaryCard" class="summary-card"></article>
+    <p class="save-note"><strong>Nothing is saved.</strong> Starting over or closing this page erases your responses.</p>
+    <div class="notice"><strong>Important:</strong> <span id="summaryDisclaimer"></span></div>
+    <nav class="actions"><button class="btn secondary back" type="button">Back</button><button id="startOverSummary" class="btn primary" type="button">Start over</button></nav>
+  </section>
+</main>
+<footer><div class="shell"><strong>Argument ResolverApp</strong> · Salim Habib University, Karachi · BS Computer Science · SRS 0.1 · 01 December 2026 · Draft<br>Team: Hibba Akbar, Syeda Waniya, M. Ibtisam Waseem · Software engineering semester project</div></footer>
+<script src="js/content.js"></script><script src="js/state.js"></script><script src="js/validation.js"></script><script src="js/solutions.js"></script><script src="js/app.js"></script>
+</body></html>

@@ -1,0 +1,17 @@
+flowchart TD
+ A[Open app] --> B[Welcome / Start]
+ B --> C[Step 1: topic + description]
+ C --> D{Valid?}
+ D -- No --> C
+ D -- Yes --> E[Step 2: emotions]
+ E --> F{At least one?}
+ F -- No --> E
+ F -- Yes --> G[Step 3: reflection]
+ G --> H{All answered?}
+ H -- No --> G
+ H -- Yes --> I[Generate local suggestions]
+ I --> J[Step 4: choose compromise]
+ J --> K{Chosen?}
+ K -- No --> J
+ K -- Yes --> L[Step 5: summary]
+ L --> M[Close page or Start over: erase in-memory data]

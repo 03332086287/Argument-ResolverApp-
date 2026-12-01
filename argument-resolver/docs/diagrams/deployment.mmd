@@ -1,0 +1,13 @@
+flowchart TB
+ subgraph Device[Computer, tablet or smartphone]
+  subgraph Browser[Modern web browser]
+   H[index.html]
+   C[css/styles.css]
+   J[js/*.js]
+   H --> C
+   H --> J
+  end
+ end
+ N[No server / database / API / network request]:::note
+ Browser -. offline only .-> N
+ classDef note fill:#f3efe3,stroke:#2f5d50,color:#26332f
